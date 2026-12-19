@@ -1,0 +1,24 @@
+// The caller must establish that both balances fit after the transfer.
+#[total]
+pub fn transfer(source: u64, destination: u64, amount: u64) -> (u64, u64)
+    requires { (amount ≤ source) × (destination + amount ≤ 18446744073709551615) }
+    ensures { (result.0 + amount ≡ source) × (result.1 ≡ destination + amount) }
+{
+    (source - amount, destination + amount)
+}
+
+#[total]
+pub fn remaining(limit: u64, used: u64) -> u64
+    requires { used ≤ limit }
+    ensures { result + used ≡ limit }
+{
+    limit - used
+}
+
+#[total]
+pub fn split(amount: u64, first: u64) -> (u64, u64)
+    requires { first ≤ amount }
+    ensures { (result.0 ≡ first) × (result.0 + result.1 ≡ amount) }
+{
+    (first, amount - first)
+}
